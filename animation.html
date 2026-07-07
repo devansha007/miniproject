@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>CSS Animation – Easy Examples</title>
+<style>
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #1a1a2e;
+    color: white;
+    text-align: center;
+    padding: 40px;
+  }
+
+  h1 { color: #e94560; margin-bottom: 40px; }
+  h2 { color: #aaa; font-size: 16px; margin: 10px 0 6px; }
+  p  { color: #888; font-size: 13px; margin-bottom: 30px; }
+
+  .box {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    margin: 0 auto 8px;
+  }
+
+
+  /* ── 1. SPIN ─────────────────────────── */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .spin-box {
+    background: #e94560;
+    animation: spin 1s linear infinite;
+  }
+
+
+  /* ── 2. BOUNCE ───────────────────────── */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-40px); }
+  }
+
+  .bounce-box {
+    background: #f5a623;
+    animation: bounce 0.8s ease-in-out infinite;
+  }
+
+
+  /* ── 3. FADE IN & OUT ────────────────── */
+  @keyframes fade {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  .fade-box {
+    background: #7ed6df;
+    animation: fade 2s ease-in-out infinite;
+  }
+
+
+  /* ── 4. GROW & SHRINK ────────────────── */
+  @keyframes grow {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.5); }
+  }
+
+  .grow-box {
+    background: #6c5ce7;
+    animation: grow 1s ease-in-out infinite;
+  }
+
+
+  /* ── 5. COLOR CHANGE ─────────────────── */
+  @keyframes colorchange {
+    0%   { background: red; }
+    25%  { background: orange; }
+    50%  { background: green; }
+    75%  { background: blue; }
+    100% { background: red; }
+  }
+
+  .color-box {
+    animation: colorchange 3s linear infinite;
+  }
+
+
+  /* ── 6. SLIDE IN ─────────────────────── */
+  @keyframes slideIn {
+    from { transform: translateX(-200px); opacity: 0; }
+    to   { transform: translateX(0);      opacity: 1; }
+  }
+
+  .slide-box {
+    background: #00b894;
+    animation: slideIn 1s ease forwards;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>CSS Animation – Easy Examples</h1>
+
+<!-- 1 -->
+<div class="box spin-box"></div>
+<h2>1. Spin</h2>
+<p>animation: spin 1s linear infinite;</p>
+
+<!-- 2 -->
+<div class="box bounce-box"></div>
+<h2>2. Bounce</h2>
+<p>animation: bounce 0.8s ease-in-out infinite;</p>
+
+<!-- 3 -->
+<div class="box fade-box"></div>
+<h2>3. Fade In & Out</h2>
+<p>animation: fade 2s ease-in-out infinite;</p>
+
+<!-- 4 -->
+<div class="box grow-box"></div>
+<h2>4. Grow & Shrink</h2>
+<p>animation: grow 1s ease-in-out infinite;</p>
+
+<!-- 5 -->
+<div class="box color-box"></div>
+<h2>5. Color Change</h2>
+<p>animation: colorchange 3s linear infinite;</p>
+
+<!-- 6 -->
+<div class="box slide-box"></div>
+<h2>6. Slide In</h2>
+<p>animation: slideIn 1s ease forwards;</p>
+
+</body>
+</html>

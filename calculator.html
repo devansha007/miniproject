@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e1f24;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .calculator {
+    width: 320px;
+    background: #26272e;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .display {
+    background: transparent;
+    color: #fff;
+    text-align: right;
+    padding: 20px 10px;
+    font-size: 48px;
+    font-weight: 300;
+    min-height: 70px;
+    overflow-x: auto;
+    white-space: nowrap;
+    word-break: break-all;
+  }
+  .expression {
+    color: #8e8e93;
+    text-align: right;
+    font-size: 16px;
+    min-height: 20px;
+    padding: 0 10px;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  button {
+    border: none;
+    border-radius: 50%;
+    height: 68px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff;
+    background: #3a3b42;
+    transition: filter 0.1s;
+  }
+  button:active { filter: brightness(1.3); }
+  .op {
+    background: #ff9f0a;
+    font-weight: 500;
+  }
+  .func {
+    background: #6c6d72;
+    color: #000;
+  }
+  .zero {
+    grid-column: span 2;
+    border-radius: 34px;
+    text-align: left;
+    padding-left: 28px;
+  }
+  .equals {
+    background: #ff9f0a;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <div class="expression" id="expression">&nbsp;</div>
+  <div class="display" id="display">0</div>
+  <div class="buttons">
+    <button class="func" onclick="clearAll()">AC</button>
+    <button class="func" onclick="toggleSign()">+/-</button>
+    <button class="func" onclick="percent()">%</button>
+    <button class="op" onclick="chooseOperator('÷')">÷</button>
+
+    <button onclick="inputDigit('7')">7</button>
+    <button onclick="inputDigit('8')">8</button>
+    <button onclick="inputDigit('9')">9</button>
+    <button class="op" onclick="chooseOperator('×')">×</button>
+
+    <button onclick="inputDigit('4')">4</button>
+    <button onclick="inputDigit('5')">5</button>
+    <button onclick="inputDigit('6')">6</button>
+    <button class="op" onclick="chooseOperator('-')">-</button>
+
+    <button onclick="inputDigit('1')">1</button>
+    <button onclick="inputDigit('2')">2</button>
+    <button onclick="inputDigit('3')">3</button>
+    <button class="op" onclick="chooseOperator('+')">+</button>
+
+    <button class="zero" onclick="inputDigit('0')">0</button>
+    <button onclick="inputDecimal()">.</button>
+    <button class="equals" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  let display = document.getElementById('display');
+  let expressionEl = document.getElementById('expression');
+
+  let currentValue = '0';
+  let previousValue = null;
+  let operator = null;
+  let waitingForNewValue = false;
+
+  function updateDisplay() {
+    display.textContent = currentValue;
+    if (operator && previousValue !== null) {
+      expressionEl.textContent = `${formatNumber(previousValue)} ${operator}`;
+    } else {
+      expressionEl.textContent = '\u00A0';
+    }
+  }
+
+  function formatNumber(numStr) {
+    const num = parseFloat(numStr);
+    if (Math.abs(num) >= 1e15 || (Math.abs(num) < 1e-9 && num !== 0)) {
+      return num.toExponential(4);
+    }
+    return num.toLocaleString('en-US', { maximumFractionDigits: 10 });
+  }
+
+  function inputDigit(digit) {
+    if (waitingForNewValue) {
+      currentValue = digit;
+      waitingForNewValue = false;
+    } else {
+      currentValue = currentValue === '0' ? digit : currentValue + digit;
+    }
+    updateDisplay();
+  }
+
+  function inputDecimal() {
+    if (waitingForNewValue) {
+      currentValue = '0.';
+      waitingForNewValue = false;
+    } else if (!currentValue.includes('.')) {
+      currentValue += '.';
+    }
+    updateDisplay();
+  }
+
+  function clearAll() {
+    currentValue = '0';
+    previousValue = null;
+    operator = null;
+    waitingForNewValue = false;
+    updateDisplay();
+  }
+
+  function toggleSign() {
+    currentValue = (parseFloat(currentValue) * -1).toString();
+    updateDisplay();
+  }
+
+  function percent() {
+    currentValue = (parseFloat(currentValue) / 100).toString();
+    updateDisplay();
+  }
+
+  function chooseOperator(nextOperator) {
+    const inputValue = parseFloat(currentValue);
+
+    if (previousValue !== null && operator && !waitingForNewValue) {
+      const result = performCalculation();
+      currentValue = String(result);
+      previousValue = result;
+    } else {
+      previousValue = inputValue;
+    }
+
+    operator = nextOperator;
+    waitingForNewValue = true;
+    updateDisplay();
+  }
+
+  function performCalculation() {
+    const prev = parseFloat(previousValue);
+    const curr = parseFloat(currentValue);
+    if (operator === '+') return prev + curr;
+    if (operator === '-') return prev - curr;
+    if (operator === '×') return prev * curr;
+    if (operator === '÷') return curr === 0 ? 0 : prev / curr;
+    return curr;
+  }
+
+  function calculate() {
+    if (operator === null || waitingForNewValue) return;
+    const result = performCalculation();
+    currentValue = String(Math.round((result + Number.EPSILON) * 1e10) / 1e10);
+    previousValue = null;
+    operator = null;
+    waitingForNewValue = true;
+    updateDisplay();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key >= '0' && e.key <= '9') inputDigit(e.key);
+    else if (e.key === '.') inputDecimal();
+    else if (e.key === '+') chooseOperator('+');
+    else if (e.key === '-') chooseOperator('-');
+    else if (e.key === '*') chooseOperator('×');
+    else if (e.key === '/') { e.preventDefault(); chooseOperator('÷'); }
+    else if (e.key === 'Enter' || e.key === '=') calculate();
+    else if (e.key === 'Escape') clearAll();
+    else if (e.key === '%') percent();
+    else if (e.key === 'Backspace') {
+      currentValue = currentValue.length > 1 ? currentValue.slice(0, -1) : '0';
+      updateDisplay();
+    }
+  });
+</script>
+
+</body>
+</html>

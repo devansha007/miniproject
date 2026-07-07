@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+       .black{
+        border-radius: 50%;
+        height: 200px;
+        width: 200px;
+        margin:40px ;
+        background-color: black;
+        animation: moveleft 2s ease-indow 0s infinite;
+       }
+ 
+       @keyframes move {
+        0%{
+            background-color: blue;
+        }
+        20%{
+             background-color: yellow;
+             color: blueviolet;
+        }
+        70%{
+            background-color: blueviolet;
+        }
+        100%{
+            background-color: black;
+        }
+       }
+@keyframes moveleft {
+    from{
+              transform: translateX(0px);
+              transform: translateY(0px);
+              background-color: aqua;
+    }
+    to{
+            transform: translateX(200px);
+            transform: translateY(300px);
+            background-color: blue;
+    }
+    
+}
+
+
+
+
+
+.head{
+    background-color: blueviolet;
+    text-align: center;
+    font-size: 100px;
+    animation-name: move ;
+    animation-timing-function: ease;
+    animation-duration: 5s;
+    animation-delay: 4s;
+    animation-iteration-count: 4;
+
+}
+
+</style>
+<body>
+
+    <div class="black">
+
+    </div>
+          <h1 id = "aler">The Times of india</h1>
+</body>
+</html> 
+<script src="./scripts.js"></script>
+   

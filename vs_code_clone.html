@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .flex{
+        display: flex;
+        gap: 10px;
+        justify-content: space-around;
+        align-items: center;
+    }
+    .logo{
+        height: 50px;
+        width: 50px;
+        border-radius: 50% ;
+        object-fit: cover   ;
+        margin: 20px 0px;
+    }
+.nav{
+    background-color: rgb(70, 59, 59);
+        height: 60px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.text{
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.btnfirst{
+    padding: 5px 15px;
+    border: none;
+    outline: none;
+    background-color: yellow;
+    color: black;
+    border-radius:5px ;
+}
+.herosection{
+    background-color: rgb(0, 0, 0);
+    display: flex;
+    align-items: center;
+}
+
+
+.left{
+    width: 40vw;
+    height: 200px;
+    padding:20px;
+}
+
+.right{
+    
+    height: 240px;
+}
+.herotext{
+    color: white;
+}
+.para{
+    color: white;
+}
+.img2{
+    width: 60vw;
+    height: 240px;
+    object-fit: cover;
+}
+*{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+</style>
+<body>
+    <!-- navigation section -->
+    <div class="nav">
+        <div class="flex">
+            <img src="data:image/png;base64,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" class="logo" alt="logo">
+           <a href="" class="logoa text">FOODIE</a>
+        </div>
+        <div class="flex">
+            <a href="" class="text">HOME</a>
+            <a href="" class="text">MENU</a>
+            <a href="" class="text">ABOUT</a>
+            <a href="" class="text">CONTACT</a>
+        </div>
+        <div class="flex">
+            <button class="btnfirst" >ORDER NOW</button>
+        </div>
+
+    </div>
+    <!-- section 2 -->
+     <div class="herosection">
+        <div class="left">
+        
+<h1 class="herotext" >delicious <span style="color: yellow;">Food </span> for you</h1>
+    <p class="para"> eating helthy food now a days is not a liberty it is a necessity </p>
+    <div class="flex">
+            <button class="btnfirst" >ORDER NOW</button>
+     
+        
+       </div>
+
+            
+        </div>
+        <div class="right">
+            <img class="img2" src="https://media.istockphoto.com/id/2165399821/photo/a-male-pastry-chef-pouring-pistachios-on-profiteroles.webp?a=1&b=1&s=612x612&w=0&k=20&c=EBINftmW0tOmJ37PlXxwZNrq7HJIBhUDdhVaLNH3q2M=">
+         </div>
+     </div>
+</body>
+</html>
